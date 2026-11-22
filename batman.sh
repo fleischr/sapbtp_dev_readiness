@@ -105,6 +105,17 @@ show_batman=0
 
 echo -e "${BOLD}Phase III: Checking for other CLIs and tools often needed for SAP BTP development"
 
+# Check if jq is installed for parsing commands as JSON
+jq_installed=0
+if command_exists jq; then
+    echo -e "${GREEN}jq is installed${RESET}"
+    jq --version
+    jq_installed=1
+else
+    echo -e "${RED}jq is not installed${RESET}"
+fi
+echo ""
+
 # Check if Cloud Foundry CLI is installed
 cf_installed=0
 if command_exists cf; then
@@ -238,14 +249,24 @@ else
 fi
 echo ""
 
-if ([ "$cf_installed" -eq 1 ] && [ "$btpcli_installed" -eq 1 ] && [ "$python_installed" -eq 1 ] && [ "$pip_installed" -eq 1 ] && [ "$java_installed" -eq 1 ] && [ "$sqlite_installed" -eq 1 ]); then
+btptf_installed=0
+if command_exists btptf; then
+    echo -e "${GREEN} Terraform exporter for SAP BTP is installed.${RESET}"
+    btptf --version
+    btptf_installed=1
+else
+    echo -e "${RED}Terraform exporter for SAP BTP is not installed.${RESET}"
+fi
+echo ""
+
+if ([ "$cf_installed" -eq 1 ] && [ "$btpcli_installed" -eq 1 ] && [ "$python_installed" -eq 1 ] && [ "$pip_installed" -eq 1 ] && [ "$java_installed" -eq 1 ] && [ "$sqlite_installed" -eq 1 ] && [ "$jq_installed" -eq 1 ]); then
     show_batman=1
 else
     show_batman=0
 fi
 
 show_muscle=0
-if ([ "$show_batman" -eq 1 ] && [ "$openssl_installed" -eq 1 ] && [ "$docker_installed" -eq 1 ] && [ "$kubernetes_installed" -eq 1 ] && [ "$oidclogin_installed" -eq 1 ] && [ "$golang_installed" -eq 1 ] && [ "$terraform_installed"  -eq 1 ] ); then
+if ([ "$show_batman" -eq 1 ] && [ "$openssl_installed" -eq 1 ] && [ "$docker_installed" -eq 1 ] && [ "$kubernetes_installed" -eq 1 ] && [ "$oidclogin_installed" -eq 1 ] && [ "$golang_installed" -eq 1 ] && [ "$terraform_installed"  -eq 1 ] && [ "$btptf_installed" -eq 1 ] ); then
     show_muscle=1
 fi
 
@@ -339,7 +360,7 @@ if [ "$show_batman" -eq 1 ]; then
 
     geth_exists=0
     if command_exists geth; then
-        hardhat_exists=1
+        geth_exists=1
         echo -e "Whoah! you got geth? You can connect to EVM blockchains natively? cool!"
     else
         echo -e "Try the Geth CLI sometime for Ethereum smart contracts/blockchain :)"
@@ -374,7 +395,7 @@ if [ "$show_batman" -eq 1 ]; then
     echo "~"
 
     show_gigachad=0
-    if ( [ "$gcloud_exists" -eq 1 ] && [ "$aws_exists" -eq 1 ] && [ "$azure_exists" -eq 1 ] && [ "$ibmcloud_exists" -eq 1 ] && [ "$openshift_exists" -eq 1 ] && [ "$nats_exists" -eq 1 ] && [ "$hardhat_exists"  -eq 1 ] && [ "$llama_exists" -eq 1 ] && [ "$rustup" -eq 1 ] && [ "$cargo_exists" -eq 1] ); then
+    if ( [ "$gcloud_exists" -eq 1 ] && [ "$aws_exists" -eq 1 ] && [ "$azure_exists" -eq 1 ] && [ "$ibmcloud_exists" -eq 1 ] && [ "$openshift_exists" -eq 1 ] && [ "$nats_exists" -eq 1 ] && [ "$geth_exists" -eq 1 ] && [ "$llama_exists" -eq 1 ] && [ "$rustup_exists" -eq 1 ] && [ "$cargo_exists" -eq 1 ] ); then
         show_gigachad=1
     fi
     echo ""
@@ -407,6 +428,10 @@ else
     echo ""
     echo -e "${MAGENTA}Look up how to install: ${RESET}"
 
+    if [ "$jq_installed" -eq 0 ]; then
+        echo "Install jq"
+    fi
+
     if [ "$cf_installed" -eq 0 ]; then
         echo "Install the cloud foundry CLI"
     fi
@@ -425,6 +450,10 @@ else
 
     if [ "$java_installed" -eq 0 ]; then
         echo "Install Java"
+    fi
+
+    if [ "$sqlite_installed" -eq 0 ]; then
+        echo "Install SQLite"
     fi
 
     if [ "$openssl_installed" -eq 0 ]; then
@@ -446,4 +475,168 @@ else
     if [ "$golang_installed" -eq 0 ]; then
         echo "Install Golang"
     fi
+
+    if [ "$terraform_installed" -eq 0 ]; then
+        echo "Install terraform"
+    fi
+
+    if [ "$btptf_installed" -eq 0 ]; then
+        echo "Install Terraform exporter for BTP"
+    fi
+
+    echo "Something not showing up? Check your environment variables."
+fi
+
+# ===== AI Agent Cats bonus frame (always runs) =====
+echo ""
+echo -e "${BOLD} Bonus frame: AI Agent Cats! ${RESET}"
+echo ""
+
+# Print ASCII art read from a quoted heredoc in the given color
+print_cat () {
+    printf '%b' "$1"
+    cat
+    printf '%b\n' "$RESET"
+}
+
+claude_cat=0
+if command_exists claude; then
+    claude_cat=1
+    print_cat "$YELLOW" <<'EOF'
+        \  |  /
+       -- (*) --
+        /  |  \
+      /\_______/\
+     /  o     o  \
+    (  ==  ^  ==  )
+     )           (
+    (  (  )   (  ) )
+   (__(__)___(__)__)
+EOF
+    echo -e "${YELLOW}You got Claude Code? This cat sparkles with ideas!${RESET}"
+else
+    echo -e "Try Claude Code sometime :)"
+fi
+echo "~"
+
+codex_cat=0
+if command_exists codex; then
+    codex_cat=1
+    print_cat "$GREEN" <<'EOF'
+       /\_/\
+      ( o.o )
+       > ^ <
+    ___________
+   | >_        |
+   |   codex   |
+   |___________|
+  /_____________\
+EOF
+    echo -e "${GREEN}You got Codex? This cat naps on warm keyboards!${RESET}"
+else
+    echo -e "Try the Codex CLI sometime :)"
+fi
+echo "~"
+
+grok_cat=0
+if command_exists grok; then
+    grok_cat=1
+    print_cat "$BLUE" <<'EOF'
+   *    .    *     .
+ .     _______   *
+   *  / /\_/\ \     .
+     | ( o.o ) |  *
+  .   \ > ^ < /
+       \_____/    .
+   *   /|   |\  *
+  .   (_|   |_)    .
+EOF
+    echo -e "${BLUE}You got Grok? This cat is floating in space!${RESET}"
+else
+    echo -e "Try the Grok CLI sometime :)"
+fi
+echo "~"
+
+gemini_cat=0
+if command_exists gemini; then
+    gemini_cat=1
+    print_cat "$CYAN" <<'EOF'
+   /\_/\     /\_/\
+  ( o.o )   ( -.- )
+   > ^ <     > ^ <
+  /|   |\   /|   |\
+ (_|   |_) (_|   |_)
+EOF
+    echo -e "${CYAN}You got Gemini? Twice the kittens!${RESET}"
+else
+    echo -e "Try the Gemini CLI sometime :)"
+fi
+echo "~"
+
+muse_cat=0
+if command_exists muse; then
+    muse_cat=1
+    print_cat "$WHITE" <<'EOF'
+       ____
+     _(____)_
+      /\_/\
+     ( o.o )   ,
+     /> ~ <\  //
+    (  muse  )/
+     \______/
+EOF
+    echo -e "${WHITE}You got Muse Code? This cat is feeling inspired!${RESET}"
+else
+    echo -e "Try the Muse Code CLI sometime :)"
+fi
+echo "~"
+
+# SAP Joule Studio CLI: auto-install via npm (needs Node.js 24-26)
+joule_cat=0
+node_too_old=0
+joule_kitten_followed=0
+if command_exists joule; then
+    joule_cat=1
+else
+    node_major=$(node -p "process.versions.node.split('.')[0]" 2>/dev/null)
+    if [ "${node_major:-0}" -ge 24 ] 2>/dev/null && [ "${node_major:-0}" -lt 27 ] 2>/dev/null; then
+        echo -e "${MAGENTA}Adding SAP Joule Studio CLI...${RESET}"
+        npm i -g @sap/joule-studio-cli
+        if command_exists joule; then
+            joule_cat=1
+            joule_kitten_followed=1
+        else
+            echo -e "${RED}The Joule kitten got lost on the way. Try: npm i -g @sap/joule-studio-cli${RESET}"
+        fi
+    else
+        node_too_old=1
+        echo -e "${RED}Your Node.js is $(node --version), but SAP Joule Studio CLI needs Node.js 24-26.${RESET}"
+        echo -e "${YELLOW}Please update Node.js (https://nodejs.org), then rerun to adopt this kitten!${RESET}"
+    fi
+fi
+if [ "$joule_cat" -eq 1 ]; then
+    print_cat "$MAGENTA" <<'EOF'
+    /\_/\
+   ( ^.^ )
+   (")_(")~
+EOF
+    if [ "$joule_kitten_followed" -eq 1 ]; then
+        echo -e "${MAGENTA}This little guy followed you home! (SAP Joule Studio CLI)${RESET}"
+    else
+        echo -e "${MAGENTA}Your little Joule kitten is still here, purring. (SAP Joule Studio CLI)${RESET}"
+    fi
+fi
+echo ""
+
+if [ "$claude_cat" -eq 1 ] && [ "$codex_cat" -eq 1 ] && [ "$grok_cat" -eq 1 ] && [ "$gemini_cat" -eq 1 ] && [ "$muse_cat" -eq 1 ] && [ "$joule_cat" -eq 1 ]; then
+    echo -e "${BOLD}You've herded ALL the AI cats!${RESET}"
+    echo ""
+    echo -e "${YELLOW}=^..^=  ${GREEN}=^..^=  ${BLUE}=^..^=  ${CYAN}=^..^=  ${WHITE}=^..^=  ${MAGENTA}=^..^=${RESET}"
+    echo ""
+    echo "~ c e r t i f i e d   c a t   h e r d e r ~"
+    echo ""
+fi
+
+if [ "$node_too_old" -eq 1 ]; then
+    echo -e "${YELLOW}To do: Update Node.js to v24+ for SAP Joule Studio CLI${RESET}"
 fi

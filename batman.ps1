@@ -106,6 +106,19 @@ Write-Host "Phase III: Checking for other CLIs and tools often needed for SAP BT
 Write-Host "****************************************************" -ForegroundColor Blue
 Write-Host ""
 
+# Check if jq is installed for parsing commands as JSON
+$jq_installed = 0
+if (Get-Command jq -ErrorAction SilentlyContinue) {
+    Write-Host "jq is installed" -ForegroundColor Green
+    jq --version
+    $jq_installed = 1
+}
+else {
+    Write-Host "jq is not installed" -ForegroundColor Red
+}
+
+Write-Host ""
+
 # Check if Cloud Foundry CLI is installed
 $cf_installed = 0
 if (Get-Command cf -ErrorAction SilentlyContinue) {
@@ -137,6 +150,11 @@ $python_installed = 0
 if (Get-Command py -ErrorAction SilentlyContinue) {
     Write-Host "Python is installed." -ForegroundColor Green
     py --version
+    $python_installed = 1
+}
+elseif (Get-Command python3 -ErrorAction SilentlyContinue) {
+    Write-Host "Python is installed." -ForegroundColor Green
+    python3 --version
     $python_installed = 1
 }
 else {
@@ -222,7 +240,8 @@ if (Get-Command kubectl -ErrorAction SilentlyContinue) {
 
     # If kubectl is installed also check if kubernetes oidc login plugin is installed (prerequiste for login to Kyma clusters)
     # We directly check the version of the oidc-login plugin as it is not a standalone command
-    if ($null -eq (kubectl oidc-login --version 2>&1 | Out-Null)) {
+    kubectl oidc-login --version *> $null
+    if ($LASTEXITCODE -eq 0) {
         Write-Host "Kubernetes OIDC login is installed." -ForegroundColor Green
         kubectl oidc-login --version 
         $oidclogin_installed = 1
@@ -261,13 +280,25 @@ else {
 
 Write-Host ""
 
+$btptf_installed = 0
+if (Get-Command btptf -ErrorAction SilentlyContinue) {
+    Write-Host "Terraform exporter for SAP BTP is installed." -ForegroundColor Green
+    btptf --version
+    $btptf_installed = 1
+}
+else {
+    Write-Host "Terraform exporter for SAP BTP is not installed." -ForegroundColor Red
+}
+
+Write-Host ""
+
 $show_batman = 0
-if ("$cf_installed" -eq 1 -and "$btpcli_installed" -eq 1 -and "$python_installed" -eq 1 -and "$pip_installed" -eq 1 -and "$java_installed" -eq 1 -and "$sqlite_installed" -eq 1 ) {
+if ("$cf_installed" -eq 1 -and "$btpcli_installed" -eq 1 -and "$python_installed" -eq 1 -and "$pip_installed" -eq 1 -and "$java_installed" -eq 1 -and "$sqlite_installed" -eq 1 -and "$jq_installed" -eq 1 ) {
     $show_batman = 1
 }
 
 $show_muscle = 0
-if ( "$show_batman" -eq 1 -and "$openssl_installed" -eq 1 -and "$docker_installed" -eq 1 -and "$kubernetes_installed" -eq 1 -and "$oidclogin_installed" -eq 1 -and "$golang_installed" -eq 1 -and "$terraform_installed" -eq 1 ) {
+if ( "$show_batman" -eq 1 -and "$openssl_installed" -eq 1 -and "$docker_installed" -eq 1 -and "$kubernetes_installed" -eq 1 -and "$oidclogin_installed" -eq 1 -and "$golang_installed" -eq 1 -and "$terraform_installed" -eq 1 -and "$btptf_installed" -eq 1 ) {
     $show_muscle = 1
 }
 
@@ -474,6 +505,10 @@ if ( "$show_batman" -eq 0 ) {
     Write-Host ""
     Write-Host "Look up how to install:" -ForegroundColor Magenta
 
+    if ( "$jq_installed" -eq 0 ) {
+        Write-Host "Install jq"
+    }
+
     if ( "$cf_installed" -eq 0 ) {
         Write-Host "Install the cloud foundry CLI"
     }
@@ -492,6 +527,10 @@ if ( "$show_batman" -eq 0 ) {
 
     if ( "$java_installed" -eq 0 ) {
         Write-Host "Install Java"
+    }
+
+    if ( "$sqlite_installed" -eq 0 ) {
+        Write-Host "Install SQLite"
     }
 
     if ( "$openssl_installed" -eq 0 ) {
@@ -513,4 +552,197 @@ if ( "$show_batman" -eq 0 ) {
     if ( "$golang_installed" -eq 0 ) {
         Write-Host "Install Golang"
     }
+
+    if ( "$terraform_installed" -eq 0 ) {
+        Write-Host "Install terraform"
+    }
+
+    if ( "$btptf_installed" -eq 0 ) {
+        Write-Host "Install Terraform exporter for BTP"
+    }
+
+    Write-Host "Something not showing up? Check your environment variables."
+}
+
+# ===== AI Agent Cats bonus frame (always runs) =====
+Write-Host ""
+Write-Host "****************************************************" -ForegroundColor Blue
+Write-Host "Bonus frame: AI Agent Cats!" -ForegroundColor Blue
+Write-Host "****************************************************" -ForegroundColor Blue
+Write-Host ""
+
+$claude_cat_art = @'
+        \  |  /
+       -- (*) --
+        /  |  \
+      /\_______/\
+     /  o     o  \
+    (  ==  ^  ==  )
+     )           (
+    (  (  )   (  ) )
+   (__(__)___(__)__)
+'@
+
+$codex_cat_art = @'
+       /\_/\
+      ( o.o )
+       > ^ <
+    ___________
+   | >_        |
+   |   codex   |
+   |___________|
+  /_____________\
+'@
+
+$grok_cat_art = @'
+   *    .    *     .
+ .     _______   *
+   *  / /\_/\ \     .
+     | ( o.o ) |  *
+  .   \ > ^ < /
+       \_____/    .
+   *   /|   |\  *
+  .   (_|   |_)    .
+'@
+
+$gemini_cat_art = @'
+   /\_/\     /\_/\
+  ( o.o )   ( -.- )
+   > ^ <     > ^ <
+  /|   |\   /|   |\
+ (_|   |_) (_|   |_)
+'@
+
+$muse_cat_art = @'
+       ____
+     _(____)_
+      /\_/\
+     ( o.o )   ,
+     /> ~ <\  //
+    (  muse  )/
+     \______/
+'@
+
+$joule_cat_art = @'
+    /\_/\
+   ( ^.^ )
+   (")_(")~
+'@
+
+$claude_cat = 0
+if (Get-Command claude -ErrorAction SilentlyContinue) {
+    $claude_cat = 1
+    Write-Host $claude_cat_art -ForegroundColor Yellow
+    Write-Host "You got Claude Code? This cat sparkles with ideas!" -ForegroundColor Yellow
+}
+else {
+    Write-Host "Try Claude Code sometime :)"
+}
+
+Write-Host "~"
+
+$codex_cat = 0
+if (Get-Command codex -ErrorAction SilentlyContinue) {
+    $codex_cat = 1
+    Write-Host $codex_cat_art -ForegroundColor Green
+    Write-Host "You got Codex? This cat naps on warm keyboards!" -ForegroundColor Green
+}
+else {
+    Write-Host "Try the Codex CLI sometime :)"
+}
+
+Write-Host "~"
+
+$grok_cat = 0
+if (Get-Command grok -ErrorAction SilentlyContinue) {
+    $grok_cat = 1
+    Write-Host $grok_cat_art -ForegroundColor Blue
+    Write-Host "You got Grok? This cat is floating in space!" -ForegroundColor Blue
+}
+else {
+    Write-Host "Try the Grok CLI sometime :)"
+}
+
+Write-Host "~"
+
+$gemini_cat = 0
+if (Get-Command gemini -ErrorAction SilentlyContinue) {
+    $gemini_cat = 1
+    Write-Host $gemini_cat_art -ForegroundColor Cyan
+    Write-Host "You got Gemini? Twice the kittens!" -ForegroundColor Cyan
+}
+else {
+    Write-Host "Try the Gemini CLI sometime :)"
+}
+
+Write-Host "~"
+
+$muse_cat = 0
+if (Get-Command muse -ErrorAction SilentlyContinue) {
+    $muse_cat = 1
+    Write-Host $muse_cat_art -ForegroundColor White
+    Write-Host "You got Muse Code? This cat is feeling inspired!" -ForegroundColor White
+}
+else {
+    Write-Host "Try the Muse Code CLI sometime :)"
+}
+
+Write-Host "~"
+
+# SAP Joule Studio CLI: auto-install via npm (needs Node.js 24-26)
+$joule_cat = 0
+$node_too_old = 0
+$joule_kitten_followed = 0
+if (Get-Command joule -ErrorAction SilentlyContinue) {
+    $joule_cat = 1
+}
+else {
+    $node_major = 0
+    [void][int]::TryParse((node -p "process.versions.node.split('.')[0]" 2>$null), [ref]$node_major)
+    if ($node_major -ge 24 -and $node_major -lt 27) {
+        Write-Host "Adding SAP Joule Studio CLI..." -ForegroundColor Magenta
+        npm i -g @sap/joule-studio-cli
+        if (Get-Command joule -ErrorAction SilentlyContinue) {
+            $joule_cat = 1
+            $joule_kitten_followed = 1
+        }
+        else {
+            Write-Host "The Joule kitten got lost on the way. Try: npm i -g @sap/joule-studio-cli" -ForegroundColor Red
+        }
+    }
+    else {
+        $node_too_old = 1
+        Write-Host "Your Node.js is $(node --version), but SAP Joule Studio CLI needs Node.js 24-26." -ForegroundColor Red
+        Write-Host "Please update Node.js (https://nodejs.org), then rerun to adopt this kitten!" -ForegroundColor Yellow
+    }
+}
+
+if ( "$joule_cat" -eq 1 ) {
+    Write-Host $joule_cat_art -ForegroundColor Magenta
+    if ( "$joule_kitten_followed" -eq 1 ) {
+        Write-Host "This little guy followed you home! (SAP Joule Studio CLI)" -ForegroundColor Magenta
+    }
+    else {
+        Write-Host "Your little Joule kitten is still here, purring. (SAP Joule Studio CLI)" -ForegroundColor Magenta
+    }
+}
+
+Write-Host ""
+
+if ( "$claude_cat" -eq 1 -and "$codex_cat" -eq 1 -and "$grok_cat" -eq 1 -and "$gemini_cat" -eq 1 -and "$muse_cat" -eq 1 -and "$joule_cat" -eq 1 ) {
+    Write-Host "You've herded ALL the AI cats!"
+    Write-Host ""
+    Write-Host "=^..^=  " -ForegroundColor Yellow -NoNewline
+    Write-Host "=^..^=  " -ForegroundColor Green -NoNewline
+    Write-Host "=^..^=  " -ForegroundColor Blue -NoNewline
+    Write-Host "=^..^=  " -ForegroundColor Cyan -NoNewline
+    Write-Host "=^..^=  " -ForegroundColor White -NoNewline
+    Write-Host "=^..^=" -ForegroundColor Magenta
+    Write-Host ""
+    Write-Host "~ c e r t i f i e d   c a t   h e r d e r ~"
+    Write-Host ""
+}
+
+if ( "$node_too_old" -eq 1 ) {
+    Write-Host "To do: Update Node.js to v24+ for SAP Joule Studio CLI" -ForegroundColor Yellow
 }

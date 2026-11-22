@@ -13,10 +13,10 @@ Clone/download this repo. Depending on your Operating system, you have the follo
 - On MacOs or Linux, open bash command line and run
 
     ```bash
-    ./batman
+    bash batman.sh
     ```
 
-If you get the bat signal - you have all the tools I consider to be necessary to be a productive SAP BTP developer / administrator. A good follow up once you have them installed is to read ""
+If you get the bat signal - you have all the tools I consider to be necessary to be a productive SAP BTP developer / administrator. A good follow up once you have them installed is to read [42 command line prompts every SAP BTP developer needs to know](42-command-line-prompts-every-sap-btp-developer-needs-to-know.md).
 
 ## Command line tools checked for (and why they're included!)
 
@@ -140,6 +140,19 @@ There are many other really remarkable tools and platforms you can bring alongsi
 You will likely find digging into specific offerings of hyperscalers (AWS, Azure, Google Cloud, etc..) very worthwhile for custom development and integrations. It really opens a lot more horizons than what we commonly to know to be part of BTP. Though I think you get more mileage from that kind of exploration having first looked in to Phase IV.
 
 The innovation doesn't end there though! I've curated some checks for other tools in AI, edge-compute, cloud-native app architecture, other programming languages, and blockchain that I think are compelling for SAP BTP experts to experiment with. Install them all to earn a "certified gigachad" recognition!
+
+### Bonus frame: AI Agent Cats!
+
+Everyone gets this last frame, whichever phase you reached. Each AI agent CLI you have installed earns its own cat:
+
+- **Claude Code** (`claude`): a sparkly cat
+- **Codex** (`codex`): a cat napping on a laptop
+- **Grok** (`grok`): an astronaut cat
+- **Gemini** (`gemini`): twin kittens
+- **Muse Code** (`muse`): an artist cat in a beret
+- **SAP Joule Studio CLI** (`joule`, [@sap/joule-studio-cli](https://www.npmjs.com/package/@sap/joule-studio-cli)): a little kitten. If it's missing, it's installed for you via npm. This little guy followed you home! It needs **Node.js 24-26**. On older Node.js, the script tells you to update first.
+
+Herd all six to become a certified cat herder. New to these tools? See [AI agent CLIs to know](CLI-AGENTS-TO-KNOW.md) for a quick intro to each one.
 
 ### Contributing
 
