@@ -26,7 +26,7 @@ The flow, in order:
 4. **Phase IV** (openssl, docker, kubectl + `kubectl oidc-login`, go, terraform, btptf) — `show_batman` plus all Phase IV flags → `show_muscle`.
 5. **Phase V** (gcloud, aws, az, ibmcloud, oc, nats, geth, ollama, rustup, cargo) — bonus `<tool>_exists` flags → `show_gigachad`. In `batman.sh` Phase V only runs inside the `show_muscle` branch; in `batman.ps1` it runs unconditionally.
 6. If `show_batman` is 0, print a "try again" banner and a list of missing Phase III/IV tools.
-7. **AI Agent Cats bonus frame** (claude, codex, grok, gemini, muse, joule) runs unconditionally at the end of both scripts. Each tool sets a `<tool>_cat` flag and prints its own cat art, and all six → "certified cat herder". Adding a cat means a detection block, its flag in the grand-prize condition, and one more face in the parade line. `@sap/joule-studio-cli` is auto-installed via npm, but only on Node 24–26 (its `engines` range). On other versions the script tells the user to update Node.js instead.
+7. **AI Agent Cats bonus frame** (claude, codex, grok, gemini, muse, agy, joule) runs unconditionally at the end of both scripts. Each tool sets a `<tool>_cat` flag and prints its own cat art, and all seven → "certified cat herder". Adding a cat means a detection block, its flag in the grand-prize condition, and one more face in the parade line. `@sap/joule-studio-cli` is auto-installed via npm, but only on Node 24–26 (its `engines` range). On other versions the script tells the user to update Node.js instead.
 
 Adding a tool means: a detection block setting its flag, adding the flag to the relevant `show_*` condition, and (for Phase III/IV) a line in the "missing tools" list at the end.
 

@@ -1,6 +1,6 @@
 # AI agent CLIs to know
 
-These are the agent CLIs the Batman test checks in its **AI Agent Cats** bonus frame. Each one runs in your terminal, reads your project, edits files and runs commands for you. That makes them handy for CAP, UI5, MTA and BTP CLI work. Each one you install earns its own cat, and having all six makes you a *certified cat herder*.
+These are the agent CLIs the Batman test checks in its **AI Agent Cats** bonus frame. Each one runs in your terminal, reads your project, edits files and runs commands for you. That makes them handy for CAP, UI5, MTA and BTP CLI work. Each one you install earns its own cat, and having all seven makes you a *certified cat herder*.
 
 | Cat | CLI | Command | Install |
 |---|---|---|---|
@@ -9,6 +9,7 @@ These are the agent CLIs the Batman test checks in its **AI Agent Cats** bonus f
 | Astronaut cat | Grok CLI | `grok` | `npm i -g @vibe-kit/grok-cli` |
 | Twin kittens | Gemini CLI | `gemini` | `npm i -g @google/gemini-cli` |
 | Artist cat | Muse Code | `muse` | Meta's official installer |
+| Balloon cat | Google Antigravity CLI | `agy` | Google's official installer (`brew install --cask antigravity-cli` on macOS) |
 | Tiny kitten | SAP Joule Studio CLI | `joule` / `jl` | `npm i -g @sap/joule-studio-cli` (auto-installed by the Batman test) |
 
 ---
@@ -125,6 +126,32 @@ muse                                 # interactive session
 muse serve                           # host that SDKs and editor plugins connect to
 ```
 
+## Google Antigravity CLI
+
+```
+      o   o
+     /|\ /|\
+      \ | /
+       \|/
+      /\_/\
+     ( ^o^ )  ~ wheee!
+      /> <\
+     (_/ \_)
+```
+
+Google's agent-first coding agent for the terminal, a companion to the Antigravity IDE, running Gemini models. It isn't on npm: install it with Google's native installer, which puts an `agy` binary on your `PATH`. The first time you run it, it opens your browser so you can sign in with your Google account. Over SSH, it prints a URL instead.
+
+```sh
+curl -fsSL https://antigravity.google/cli/install.sh | bash   # macOS / Linux (installs ~/.local/bin/agy)
+irm https://antigravity.google/cli/install.ps1 | iex           # Windows PowerShell
+brew install --cask antigravity-cli                            # macOS via Homebrew
+agy                                                            # interactive session (/quit to exit)
+```
+
+> **`agy` not found?** The installer drops it in `~/.local/bin`. Add that folder to your `PATH` and open a new terminal.
+
+More: <https://antigravity.google/docs/cli/install>
+
 ## SAP Joule Studio CLI
 
 ```
@@ -152,9 +179,9 @@ More: [CLI Reference](https://help.sap.com/docs/joule-studio/joule-studio/joule-
 
 ---
 
-**Herd all six and run the Batman test** (`bash batman.sh` or `.\batman.ps1`) to see the parade:
+**Herd all seven and run the Batman test** (`bash batman.sh` or `.\batman.ps1`) to see the parade:
 
 ```
-=^..^=  =^..^=  =^..^=  =^..^=  =^..^=  =^..^=
+=^..^=  =^..^=  =^..^=  =^..^=  =^..^=  =^..^=  =^..^=
 ~ c e r t i f i e d   c a t   h e r d e r ~
 ```

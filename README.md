@@ -150,9 +150,10 @@ Everyone gets this last frame, whichever phase you reached. Each AI agent CLI yo
 - **Grok** (`grok`): an astronaut cat
 - **Gemini** (`gemini`): twin kittens
 - **Muse Code** (`muse`): an artist cat in a beret
+- **Google Antigravity** (`agy`): a cat floating away on balloons
 - **SAP Joule Studio CLI** (`joule`, [@sap/joule-studio-cli](https://www.npmjs.com/package/@sap/joule-studio-cli)): a little kitten. If it's missing, it's installed for you via npm. This little guy followed you home! It needs **Node.js 24-26**. On older Node.js, the script tells you to update first.
 
-Herd all six to become a certified cat herder. New to these tools? See [AI agent CLIs to know](CLI-AGENTS-TO-KNOW.md) for a quick intro to each one.
+Herd all seven to become a certified cat herder. New to these tools? See [AI agent CLIs to know](CLI-AGENTS-TO-KNOW.md) for a quick intro to each one.
 
 ### Contributing
 

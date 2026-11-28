@@ -591,6 +591,25 @@ else
 fi
 echo "~"
 
+antigravity_cat=0
+if command_exists agy; then
+    antigravity_cat=1
+    print_cat "$RED" <<'EOF'
+      o   o
+     /|\ /|\
+      \ | /
+       \|/
+      /\_/\
+     ( ^o^ )  ~ wheee!
+      /> <\
+     (_/ \_)
+EOF
+    echo -e "${RED}You got Antigravity? This cat defies gravity!${RESET}"
+else
+    echo -e "Try the Antigravity CLI sometime :)"
+fi
+echo "~"
+
 # SAP Joule Studio CLI: auto-install via npm (needs Node.js 24-26)
 joule_cat=0
 node_too_old=0
@@ -628,10 +647,10 @@ EOF
 fi
 echo ""
 
-if [ "$claude_cat" -eq 1 ] && [ "$codex_cat" -eq 1 ] && [ "$grok_cat" -eq 1 ] && [ "$gemini_cat" -eq 1 ] && [ "$muse_cat" -eq 1 ] && [ "$joule_cat" -eq 1 ]; then
+if [ "$claude_cat" -eq 1 ] && [ "$codex_cat" -eq 1 ] && [ "$grok_cat" -eq 1 ] && [ "$gemini_cat" -eq 1 ] && [ "$muse_cat" -eq 1 ] && [ "$antigravity_cat" -eq 1 ] && [ "$joule_cat" -eq 1 ]; then
     echo -e "${BOLD}You've herded ALL the AI cats!${RESET}"
     echo ""
-    echo -e "${YELLOW}=^..^=  ${GREEN}=^..^=  ${BLUE}=^..^=  ${CYAN}=^..^=  ${WHITE}=^..^=  ${MAGENTA}=^..^=${RESET}"
+    echo -e "${YELLOW}=^..^=  ${GREEN}=^..^=  ${BLUE}=^..^=  ${CYAN}=^..^=  ${WHITE}=^..^=  ${RED}=^..^=  ${MAGENTA}=^..^=${RESET}"
     echo ""
     echo "~ c e r t i f i e d   c a t   h e r d e r ~"
     echo ""

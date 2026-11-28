@@ -623,6 +623,17 @@ $muse_cat_art = @'
      \______/
 '@
 
+$antigravity_cat_art = @'
+      o   o
+     /|\ /|\
+      \ | /
+       \|/
+      /\_/\
+     ( ^o^ )  ~ wheee!
+      /> <\
+     (_/ \_)
+'@
+
 $joule_cat_art = @'
     /\_/\
    ( ^.^ )
@@ -689,6 +700,18 @@ else {
 
 Write-Host "~"
 
+$antigravity_cat = 0
+if (Get-Command agy -ErrorAction SilentlyContinue) {
+    $antigravity_cat = 1
+    Write-Host $antigravity_cat_art -ForegroundColor Red
+    Write-Host "You got Antigravity? This cat defies gravity!" -ForegroundColor Red
+}
+else {
+    Write-Host "Try the Antigravity CLI sometime :)"
+}
+
+Write-Host "~"
+
 # SAP Joule Studio CLI: auto-install via npm (needs Node.js 24-26)
 $joule_cat = 0
 $node_too_old = 0
@@ -729,7 +752,7 @@ if ( "$joule_cat" -eq 1 ) {
 
 Write-Host ""
 
-if ( "$claude_cat" -eq 1 -and "$codex_cat" -eq 1 -and "$grok_cat" -eq 1 -and "$gemini_cat" -eq 1 -and "$muse_cat" -eq 1 -and "$joule_cat" -eq 1 ) {
+if ( "$claude_cat" -eq 1 -and "$codex_cat" -eq 1 -and "$grok_cat" -eq 1 -and "$gemini_cat" -eq 1 -and "$muse_cat" -eq 1 -and "$antigravity_cat" -eq 1 -and "$joule_cat" -eq 1 ) {
     Write-Host "You've herded ALL the AI cats!"
     Write-Host ""
     Write-Host "=^..^=  " -ForegroundColor Yellow -NoNewline
@@ -737,6 +760,7 @@ if ( "$claude_cat" -eq 1 -and "$codex_cat" -eq 1 -and "$grok_cat" -eq 1 -and "$g
     Write-Host "=^..^=  " -ForegroundColor Blue -NoNewline
     Write-Host "=^..^=  " -ForegroundColor Cyan -NoNewline
     Write-Host "=^..^=  " -ForegroundColor White -NoNewline
+    Write-Host "=^..^=  " -ForegroundColor Red -NoNewline
     Write-Host "=^..^=" -ForegroundColor Magenta
     Write-Host ""
     Write-Host "~ c e r t i f i e d   c a t   h e r d e r ~"
